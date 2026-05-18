@@ -1,0 +1,57 @@
+data:
+  manifest_csv: examples/synthetic_manifest.csv
+  output_dir: outputs
+  tile_dir: outputs/tiles
+  feature_dir: outputs/features
+  artifact_dir: outputs/artifacts
+  slide_id_col: slide_id
+  slide_path_col: slide_path
+  label_col: label
+  split_col: split
+  patient_id_col: patient_id
+
+aggregation:
+  enabled: false
+  group_col: patient_id
+  label_strategy: max
+
+tiling:
+  levels: [0]
+  tile_size: 224
+  overlap: 0
+  background_entropy_threshold: 1.0
+  image_format: jpeg
+  quality: 95
+  max_tiles_per_slide:
+
+features:
+  mode: simclr
+  batch_size: 16
+  num_workers: 0
+  backbone: resnet18
+  norm_layer: instance
+  device: auto
+  simclr_weights:
+  clip_arch: ViT-L/14
+  clip_weights: BIOMEDICA/BMC_CLIP_CF
+  tree_fusion: cat
+
+model:
+  num_classes: 1
+  feature_size: 512
+  dropout_patch: 0.0
+  dropout_node: 0.2
+  nonlinear: true
+
+training:
+  lr: 0.0001
+  weight_decay: 0.001
+  num_epochs: 50
+  stop_epochs: 10
+  validation_split: 0.2
+  seed: 0
+  average_instance_and_bag_loss: true
+
+heatmap:
+  attention_percentile: 50.0
+  output_csv: outputs/attention.csv

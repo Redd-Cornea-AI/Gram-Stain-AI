@@ -1,0 +1,7 @@
+This project includes code adapted from the DSMIL-WSI implementation by Bin Li,
+Yin Li, and Kevin W. Eliceiri, released under the MIT license:
+https://github.com/binli123/dsmil-wsi
+
+The BMCA-CLIP model is referenced as an external dependency and is not
+redistributed in this repository:
+https://huggingface.co/BIOMEDICA/BMC_CLIP_CF

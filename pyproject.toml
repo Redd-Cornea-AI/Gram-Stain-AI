@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gram-stain-ai"
+version = "1.0.0"
+description = "Reusable DSMIL framework for whole-slide image classification and attention mapping."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Redd Cornea AI"}
+]
+keywords = ["whole-slide imaging", "multiple instance learning", "DSMIL", "computational pathology"]
+dependencies = [
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "pillow>=9.0",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.1",
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "tqdm>=4.64"
+]
+
+[project.optional-dependencies]
+wsi = ["openslide-python>=1.3"]
+clip = ["clip @ git+https://github.com/openai/CLIP.git", "huggingface-hub>=0.20"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+gram-stain-ai = "gram_stain_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gram_stain_ai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

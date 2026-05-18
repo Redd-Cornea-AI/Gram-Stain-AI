@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Gram-Stain-AI"
+message: "If you use this software, please cite the associated manuscript and the original DSMIL publication."
+type: software
+authors:
+  - family-names: Assaf
+    given-names: Jad F.
+  - family-names: Redd
+    given-names: Travis K.
+repository-code: "https://github.com/Redd-Cornea-AI/Gram-Stain-AI"
+license: MIT
+version: "1.0.0"
