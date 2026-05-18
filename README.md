@@ -1,6 +1,34 @@
 # Gram-Stain-AI
 
-Reusable tools for whole-slide image classification with dual-stream multiple instance learning (DSMIL). The repository is framed as a general WSI framework: a slide is tiled into patches, patch features are extracted with SimCLR, CLIP, or combined encoders, and DSMIL learns a slide-level classifier from weak labels while exporting tile-level attention scores.
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Weights](https://img.shields.io/badge/weights-v1.0.0-purple.svg)](https://github.com/Redd-Cornea-AI/Gram-Stain-AI/releases/tag/v1.0.0)
+
+Gram-Stain-AI is a public, reusable framework for building whole-slide image (WSI) classifiers with dual-stream multiple instance learning (DSMIL). It grew out of our work on Gram-stained corneal scrapings, where the practical question was simple but difficult: can an AI system scan an entire smear, flag slides likely to contain bacteria, and point reviewers toward the regions that mattered most?
+
+This repository is meant to be both a clean code release and a readable project home. If you only want the short version of the study, the summary below is the place to start. If you want to adapt the method, the rest of the README walks through the workflow: tiling slides, extracting SimCLR or BMCA-CLIP features, training DSMIL, running inference, and exporting attention scores.
+
+## Project Summary
+
+Gram stain microscopy can provide early evidence of bacterial keratitis, but full-slide review is time-consuming and can be difficult when organism burden is low, staining is variable, or artifacts mimic bacteria. In our submitted manuscript, we trained DSMIL models on Gram-stained corneal scraping WSI using paired 10x and 40x tiles and compared three feature strategies:
+
+- domain-specific self-supervised SimCLR features
+- pretrained biomedical BMCA-CLIP features
+- combined SimCLR plus BMCA-CLIP features
+
+The final analysis cohort included 648 patients with definitive bacteria-positive or bacteria-negative labels, split into a development set of 554 patients and an independent test set of 94 patients. On the independent test set, the combined model achieved 90.4% accuracy, 93.1% specificity, 94.4% negative predictive value, 78.3% precision, 81.8% sensitivity, 80.0% bacteria-positive F1-score, and 91.5% AUROC.
+
+One of the most useful findings was not just that DSMIL worked, but that pretrained biomedical CLIP-style features were competitive with the combined model. That matters for small clinical AI teams: it suggests a lower-burden path to developing WSI triage tools without always needing weeks of domain-specific contrastive pretraining.
+
+## What This Repository Provides
+
+- A general DSMIL workflow for weakly supervised WSI classification.
+- CLI commands for tiling, feature extraction, model training, prediction, and attention export.
+- Configurable label schemas with optional patient-level aggregation.
+- Example configs for generic WSI projects and Gram stain WSI.
+- A primary public weights bundle distributed through GitHub Releases.
+- Synthetic-only examples and tests, with no private patient data or manuscript lab notebook artifacts.
 
 This code accompanies our corneal Gram stain AI work, but it is intentionally dataset-agnostic. It does not include raw slides, patient-level labels, derived feature tensors, manuscript prediction tables, or private experiment logs.
 
@@ -84,4 +112,4 @@ This repository is for research and development. It is not a medical device and 
 
 ## Citation
 
-If this code is useful in your work, cite the manuscript associated with this repository and the original DSMIL work by Li, Li, and Eliceiri. See [docs/CITATION.md](docs/CITATION.md).
+If this code is useful in your work, cite the manuscript associated with this repository. This implementation is based on PyTorch and adapted from the DSMIL-WSI repository by Bin Li et al. For reference, see the original DSMIL-WSI [repository](https://github.com/binli123/dsmil-wsi) and paper. See [docs/CITATION.md](docs/CITATION.md).
